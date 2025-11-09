@@ -1,0 +1,37 @@
+<h2 class='mb-4'>내 GitHub 저장소 목록</h2>
+
+{{#if repos.length}}
+  <div class='row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4'>
+    {{#each repos}}
+      <div class='col'>
+        <div class='card shadow-sm h-100'>
+          <div class='card-body'>
+            <h5 class='card-title'>
+              <a href='/repos/{{owner}}/{{name}}' class='text-decoration-none'>
+                {{name}}
+              </a>
+              <span class='badge bg-secondary ms-2 text-capitalize'>
+                {{visibility}}
+              </span>
+            </h5>
+            <p class='card-text text-muted small'>{{description}}</p>
+
+            <ul class='list-inline text-secondary small'>
+              <li class='list-inline-item'>⭐ {{stargazers_count}}</li>
+              <li class='list-inline-item'>🍴 {{forks_count}}</li>
+              {{#if language}}
+                <li class='list-inline-item'>📝 {{language}}</li>
+              {{/if}}
+            </ul>
+          </div>
+          <div class='card-footer bg-transparent border-0 small text-muted'>
+            마지막 업데이트:
+            {{updated_at}}
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  <p>저장소가 없습니다.</p>
+{{/if}}

@@ -1,0 +1,25 @@
+<nav class='navbar navbar-expand-lg navbar-dark bg-dark'>
+  <div class='container'>
+    <a class='navbar-brand d-flex align-items-center' href='/'>
+      <img
+        src='https://cdn.pixabay.com/photo/2022/01/30/13/33/github-6980894_960_720.png'
+        alt='GitHub'
+        width='28'
+        height='28'
+        class='me-2'
+      />
+      <span>GitHub Repository Viewer</span>
+    </a>
+
+    <div class='d-flex align-items-center'>
+      {{#if user}}
+        <span class='navbar-text text-white me-3'>
+          {{user.profile.username}}님 환영합니다.
+        </span>
+        <a href='/auth/logout' class='btn btn-light btn-sm'>로그아웃</a>
+      {{else}}
+        <a href='/auth/github' class='btn btn-light btn-sm'>GitHub 로그인</a>
+      {{/if}}
+    </div>
+  </div>
+</nav>
