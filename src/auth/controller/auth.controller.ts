@@ -1,7 +1,6 @@
-import { Controller, Get, Query, Req, Res, UseGuards } from '@nestjs/common';
+import { Controller, Get, Req, Res, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { AuthService } from '../service/auth.service';
-import { access } from 'fs';
 
 @Controller('auth')
 export class AuthController {
@@ -14,7 +13,8 @@ export class AuthController {
   @Get('github/callback')
   @UseGuards(AuthGuard('github'))
   githubCallback(@Req() req, @Res() res) {
-    req.session.token = req.user.accessToken;
+    req.session.user = req.user;
+    req.session.accessToken = req.user.accessToken;
     res.redirect('/repos');
   }
 

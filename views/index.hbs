@@ -1,11 +1,12 @@
-<!--views/index.hbs-->
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <title>App</title>
-  </head>
-  <body>
-    {{ message }}
-  </body>
-</html>
+<div class='text-center mt-5'>
+
+  {{#if user}}
+    <p class='mb-3'>안녕하세요,
+      <strong>{{user.profile.username}}</strong>님!</p>
+    <a href='/repos' class='btn btn-dark btn-lg me-2'>내 저장소 보기</a>
+  {{else}}
+    <p class='text-muted mb-4'>
+      GitHub 계정으로 로그인하여 내 Repository 정보를 확인해보세요.
+    </p>
+  {{/if}}
+</div>
