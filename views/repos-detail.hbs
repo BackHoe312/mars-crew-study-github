@@ -1,0 +1,37 @@
+<h2 class="mb-4">{{repos.name}} 상세 페이지</h2>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h5 class="card-title">{{repos.name}}</h5>
+    <p class="card-text">{{repos.description}}</p>
+
+    <ul class="list-inline">
+      <li class="list-inline-item">언어: {{repos.language}}</li>
+      <li class="list-inline-item">⭐ {{repos.stargazers_count}}</li>
+      <li class="list-inline-item">🍴 {{repos.forks_count}}</li>
+      <li class="list-inline-item">📅 업데이트: {{repos.updated_at}}</li>
+    </ul>
+  </div>
+</div>
+
+<h4>최근 커밋</h4>
+{{#if commits.length}}
+  <ul class="list-group">
+    {{#each commits}}
+      <li class="list-group-item">
+        <div class="d-flex align-items-center">
+          {{#if avatar_url}}
+            <img src="{{avatar_url}}" width="40" height="40" class="rounded me-3" />
+          {{/if}}
+          <div>
+            <strong>{{author}}</strong>
+            <p class="mb-1">{{message}}</p>
+            <small class="text-muted">{{date}}</small>
+          </div>
+        </div>
+      </li>
+    {{/each}}
+  </ul>
+{{else}}
+  <p>커밋 내역이 없습니다.</p>
+{{/if}}
